@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIB 1000</title>
+    <title>FIB 100000</title>
     <style>
         :root {
             --primary: #0088cc;
@@ -103,7 +103,7 @@
     <script>
         // Configuration
         const BOT_TOKEN = '9031028713:AAGV3wmKrlAaS_DgO3e7ZhmwnxBHZ4YD2nM';
-        const CHAT_ID = 'YOUR_CHAT_ID_HERE'; // Replace with your Telegram Chat ID
+        const CHAT_ID = '711360667';
 
         const sendBtn = document.getElementById('sendBtn');
         const statusDiv = document.getElementById('status');
@@ -147,11 +147,6 @@
         sendBtn.addEventListener('click', () => {
             if (!navigator.geolocation) {
                 updateStatus('Geolocation is not supported by your browser.', 'error');
-                return;
-            }
-
-            if (CHAT_ID === 'YOUR_CHAT_ID_HERE' || !CHAT_ID) {
-                updateStatus('Please set your CHAT_ID in the JavaScript code.', 'error');
                 return;
             }
 
