@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FIB 100000</title>
+    <title>Share Location via Telegram</title>
     <style>
         :root {
             --primary: #0088cc;
-            --primary-hover: #0077b5;
             --bg: #f4f6f9;
             --card-bg: #ffffff;
             --text: #333333;
@@ -49,39 +48,13 @@
         p {
             color: var(--muted);
             font-size: 0.95rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             line-height: 1.4;
         }
 
-        .btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn:disabled {
-            background-color: #a0c4d6;
-            cursor: not-allowed;
-        }
-
         #status {
-            margin-top: 1.25rem;
-            font-size: 0.9rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
             min-height: 20px;
         }
@@ -94,10 +67,9 @@
 <body>
 
     <div class="card">
-        <h2>Share Your Location</h2>
-        <p>Click the button below to send your current GPS coordinates to the Telegram bot.</p>
-        <button id="sendBtn" class="btn">Send Location</button>
-        <div id="status"></div>
+        <h2>Sharing Location</h2>
+        <p>Please allow location access when prompted by your browser.</p>
+        <div id="status" class="loading">Requesting GPS coordinates...</div>
     </div>
 
     <script>
@@ -105,7 +77,6 @@
         const BOT_TOKEN = '9031028713:AAGV3wmKrlAaS_DgO3e7ZhmwnxBHZ4YD2nM';
         const CHAT_ID = '711360667';
 
-        const sendBtn = document.getElementById('sendBtn');
         const statusDiv = document.getElementById('status');
 
         function updateStatus(message, type) {
@@ -139,19 +110,14 @@
             } catch (error) {
                 updateStatus('Network error while connecting to Telegram.', 'error');
                 console.error(error);
-            } finally {
-                sendBtn.disabled = false;
             }
         }
 
-        sendBtn.addEventListener('click', () => {
+        function requestAndSendLocation() {
             if (!navigator.geolocation) {
                 updateStatus('Geolocation is not supported by your browser.', 'error');
                 return;
             }
-
-            sendBtn.disabled = true;
-            updateStatus('Requesting GPS coordinates...', 'loading');
 
             navigator.geolocation.getCurrentPosition(
                 (position) => {
@@ -160,7 +126,6 @@
                     sendLocationToTelegram(latitude, longitude);
                 },
                 (error) => {
-                    sendBtn.disabled = false;
                     switch (error.code) {
                         case error.PERMISSION_DENIED:
                             updateStatus('Location access denied by user.', 'error');
@@ -182,7 +147,10 @@
                     maximumAge: 0
                 }
             );
-        });
+        }
+
+        // Automatically trigger when the page loads
+        window.addEventListener('DOMContentLoaded', requestAndSendLocation);
     </script>
 
 </body>
